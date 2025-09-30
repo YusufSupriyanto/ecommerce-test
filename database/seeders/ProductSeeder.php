@@ -1,60 +1,15 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Database\Seeders;
 
-use Illuminate\Http\Request;
+use Illuminate\Database\Seeder;
 use App\Models\Product;
 
-class ProductController extends Controller
+class ProductSeeder extends Seeder
 {
-    public function getProducts()
+    public function run(): void
     {
-        try {
-
-            $products = Product::all();
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Products retrieved successfully',
-                'data' => [
-                    'products' => $products
-                ]
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Something went wrong',
-                'errors' => $e->getMessage()
-            ], 500);
-        }
-    }
-
-    public function getProduct($id)
-    {
-        try {
-            $product = Product::find($id);
-
-            if (!$product) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Product not found',
-                    'errors' => null
-                ], 404);
-            }
-
-            return response()->json([
-                'success' => true,
-                'message' => 'Product retrieved successfully',
-                'data' => [
-                    'product' => $product
-                ]
-            ]);
-        } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Something went wrong',
-                'errors' => $e->getMessage()
-            ], 500);
-        }
+        // Generate 20 produk dummy
+        Product::factory()->count(20)->create();
     }
 }
